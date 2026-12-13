@@ -83,6 +83,17 @@
         repeating-linear-gradient(0deg, rgba(34, 197, 94, 0.08) 0px, rgba(34, 197, 94, 0.08) 1px, transparent 1px, transparent 12px);
     }
 
+
+    .pattern-sunset { background: radial-gradient(ellipse at 50% 100%, #fb923c 0%, #be185d 42%, #1e1b4b 100%); }
+    .pattern-ocean { background: repeating-radial-gradient(ellipse at 50% 120%, #38bdf8 0 3px, transparent 4px 18px), linear-gradient(145deg,#082f49,#0e7490,#082f49); }
+    .pattern-lava { background: radial-gradient(ellipse at 50% 110%,#f97316 0%,#991b1b 35%,#170b16 78%); }
+    .pattern-ice { background: repeating-linear-gradient(135deg,#e0f2fe 0 2px,#7dd3fc 3px,#0c4a6e 14px,#082f49 24px); }
+    .pattern-galaxy { background: radial-gradient(circle at 25% 30%,#f0abfc 0 2px,transparent 3px),radial-gradient(circle at 75% 65%,#c4b5fd 0 2px,transparent 3px),radial-gradient(ellipse at center,#581c87,#111827 72%); background-size:48px 48px,62px 62px,100% 100%; }
+    .pattern-toxic { background: repeating-linear-gradient(45deg,rgba(163,230,53,.16) 0 5px,transparent 5px 15px),linear-gradient(135deg,#14210a,#365314,#101b08); }
+    .pattern-ruby { background: repeating-linear-gradient(135deg,rgba(251,113,133,.18) 0 3px,transparent 3px 16px),radial-gradient(circle at center,#9f1239,#1f0712 80%); }
+    .pattern-emerald { background: repeating-linear-gradient(45deg,rgba(52,211,153,.18) 0 2px,transparent 2px 13px),radial-gradient(circle at center,#065f46,#022c22 78%); }
+    .pattern-aurora { background: radial-gradient(ellipse at 15% 80%,rgba(45,212,191,.65),transparent 42%),radial-gradient(ellipse at 80% 20%,rgba(192,132,252,.55),transparent 45%),linear-gradient(135deg,#082f49,#172554 60%,#312e81); }
+
     /* РЕЖИМ СКОРОСТЬ */
     #speedZone {
       position: absolute; inset: 0; display: none; flex-direction: column;
@@ -222,6 +233,9 @@
       background: linear-gradient(90deg, #08bafa, #2767ed); color: #fff; font-weight: 800; font-size: 11px; cursor: pointer;
     }
     .shop-card.equipped button { background: #16a34a; }
+    .shop-card:has(small) { position: relative; }
+    .shop-card.premium { border-color: #f5c542; box-shadow: 0 0 14px #f5c54233; background: linear-gradient(155deg,#30234c,#101b36 70%); }
+    .shop-card.premium b { color: #ffe28a; }
 
     /* РЕЙТИНГ */
     .lb-box {
@@ -272,6 +286,17 @@
       border: 0; border-radius: 12px; padding: 0 16px; background: linear-gradient(90deg, #08bafa, #2767ed);
       color: #fff; font-weight: 800; font-size: 16px; cursor: pointer;
     }
+    .chat-media-btn { border:1px solid #28517d; border-radius:12px; padding:0 12px; background:#102746; color:#7de5ff; font-size:20px; cursor:pointer; }
+    .chat-preview { display:none; align-items:center; gap:9px; margin:0 0 9px; padding:8px; border:1px solid #28517d; border-radius:10px; background:#071326; font-size:12px; }
+    .chat-preview img { width:48px; height:48px; object-fit:cover; border-radius:7px; }
+    .chat-preview button { margin-left:auto; background:#713044; border:0; color:white; border-radius:7px; padding:6px 9px; }
+    .chat-media { display:block; max-width:100%; max-height:240px; object-fit:contain; border-radius:9px; margin-top:7px; cursor:zoom-in; }
+    .chat-media-link { color:#72dfff; font-size:12px; }
+    .chat-sticker-toggle { border:1px solid #28517d; border-radius:12px; padding:0 11px; background:#102746; color:#7de5ff; font-size:18px; cursor:pointer; }
+    .chat-sticker-panel { display:none; grid-template-columns:repeat(6,1fr); gap:7px; padding:9px; margin-top:8px; border:1px solid #28517d; border-radius:12px; background:#081a31; }
+    .chat-sticker-panel.open { display:grid; }
+    .chat-sticker-choice { min-height:42px; border:1px solid #24476e; border-radius:10px; background:#102746; font-size:25px; cursor:pointer; }
+    .chat-sticker { display:inline-flex; align-items:center; justify-content:center; min-width:90px; min-height:82px; margin-top:7px; padding:8px; border-radius:16px; background:linear-gradient(145deg,#173b65,#10213d); font-size:54px; }
 
     /* НИЖНЕЕ МЕНЮ НАВИГАЦИИ */
     .bottom-nav {
@@ -300,6 +325,19 @@
       flex: 1; background: #1e3a5f; color: #f8fafc; border: 1px solid #356096;
       border-radius: 999px; padding: 14px; font-size: 15px; font-weight: 800; cursor: pointer;
     }
+
+    .fortune-card{margin:14px 0 18px;padding:16px;border:1px solid #8b5cf6;border-radius:18px;background:radial-gradient(circle at 50% 0%,#38256b,#111d39 72%);box-shadow:0 8px 24px #0005;text-align:center}
+    .fortune-title{font-size:18px;font-weight:900;color:#f5e9ff;margin-bottom:5px}
+    .fortune-wheel-wrap{position:relative;width:220px;height:220px;margin:14px auto 10px}
+    .fortune-pointer{position:absolute;z-index:2;left:50%;top:-5px;transform:translateX(-50%);font-size:27px;color:#ffe36e;text-shadow:0 2px 8px #000}
+    .fortune-wheel{width:100%;height:100%;border-radius:50%;border:7px solid #f5d36a;box-shadow:0 0 0 4px #513b83,0 0 25px #a855f7aa;background:conic-gradient(#f59e0b 0deg 45deg,#7c3aed 45deg 90deg,#0ea5e9 90deg 135deg,#16a34a 135deg 180deg,#db2777 180deg 225deg,#2563eb 225deg 270deg,#ca8a04 270deg 315deg,#6d28d9 315deg 360deg);transition:transform 4s cubic-bezier(.12,.75,.12,1);position:relative}
+    .fortune-wheel:after{content:'🎁';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#101a32;border:3px solid #ffe27a;display:grid;place-items:center;font-size:24px}
+    .fortune-rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0;color:#dbeafe;font-size:10px}
+    .fortune-rewards span{padding:6px 2px;border-radius:8px;background:#ffffff12}
+    #fortuneSpinBtn{width:100%;border:0;border-radius:12px;padding:13px;font-weight:900;font-size:15px;color:#20133c;background:linear-gradient(90deg,#ffe27a,#f59e0b);cursor:pointer}
+    #fortuneSpinBtn:disabled{opacity:.5;cursor:not-allowed}
+    #fortuneStatus{font-size:12px;color:#cbd5e1;min-height:18px;margin-top:8px}
+
   </style>
 </head>
 <body>
@@ -333,6 +371,16 @@
           </div>
           <div class="rpro-coins">🪙 <span id="coinsVal">500</span></div>
         </div>
+
+
+        <section class="fortune-card">
+          <div class="fortune-title">🎡 Колесо фортуны</div>
+          <div style="font-size:12px;color:#c4b5fd">Бесплатный прокрут раз в 24 часа</div>
+          <div class="fortune-wheel-wrap"><div class="fortune-pointer">▼</div><div class="fortune-wheel" id="fortuneWheel"></div></div>
+          <div class="fortune-rewards"><span>10 🪙</span><span>25 🪙</span><span>50 🪙</span><span>100 🪙</span><span>150 🪙</span><span>200 🪙</span><span>Бонус XP</span><span>Ещё удача</span></div>
+          <button id="fortuneSpinBtn" type="button">🎲 КРУТИТЬ БЕСПЛАТНО</button>
+          <div id="fortuneStatus">Твоя удача уже заряжается!</div>
+        </section>
 
         <div class="modes-grid">
           <div class="mode-card active" data-mode="speed">
@@ -385,10 +433,15 @@
           <span style="color:#ffd34d;font-size:15px;">🪙 <span id="shopCoinsVal">500</span></span>
         </div>
 
-        <div class="sub-heading">🎨 Узоры игрового поля</div>
+        <div id="playtimeUnlockCard" style="margin:12px 0 18px;padding:14px;border:1px solid #8b5cf6;border-radius:16px;background:linear-gradient(135deg,#211744,#10243d);box-shadow:0 0 18px #8b5cf633;">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><b style="color:#f4e8ff;">💎 Мифический скин «Алмазный»</b><b id="playtimePercent" style="color:#facc15;">0%</b></div>
+          <div style="height:9px;background:#0b1225;border-radius:20px;overflow:hidden;margin:10px 0;"><div id="playtimeProgress" style="height:100%;width:0%;background:linear-gradient(90deg,#8b5cf6,#38bdf8,#facc15);border-radius:20px;transition:width .3s;"></div></div>
+          <div id="playtimeStatus" style="font-size:12px;color:#cbd5e1;">Играй в любой режим суммарно 1 час, чтобы открыть скин.</div>
+        </div>
+        <div class="sub-heading">🎨 Узоры игрового поля · 15 вариантов</div>
         <div class="shop-grid" id="fieldShopList"></div>
 
-        <div class="sub-heading">👤 Аватары профиля</div>
+        <div class="sub-heading">👤 Аватары профиля · 15 вариантов</div>
         <div class="shop-grid" id="avatarShopList"></div>
       </div>
 
@@ -400,10 +453,19 @@
         </div>
         <div class="chat-box">
           <div class="chat-log" id="chatLog"></div>
+          <div class="chat-preview" id="chatPreview"><img id="chatPreviewImg" alt="Предпросмотр"><span id="chatPreviewName"></span><button type="button" id="chatRemoveFile">Убрать</button></div>
           <form class="chat-form" id="chatForm">
+            <button class="chat-media-btn" type="button" id="chatPickMedia" aria-label="Прикрепить фото, GIF или стикер">＋</button>
+            <button class="chat-sticker-toggle" type="button" id="chatStickerToggle" aria-label="Открыть стикеры">☺</button>
             <input id="chatInput" maxlength="180" placeholder="Написать сообщение..." autocomplete="off" />
             <button class="chat-send" type="submit">➤</button>
           </form>
+          <div class="chat-sticker-panel" id="chatStickerPanel" aria-label="Быстрые стикеры">
+            <button class="chat-sticker-choice" type="button" data-sticker="😂">😂</button><button class="chat-sticker-choice" type="button" data-sticker="🤣">🤣</button><button class="chat-sticker-choice" type="button" data-sticker="😎">😎</button><button class="chat-sticker-choice" type="button" data-sticker="🔥">🔥</button><button class="chat-sticker-choice" type="button" data-sticker="❤️">❤️</button><button class="chat-sticker-choice" type="button" data-sticker="💀">💀</button>
+            <button class="chat-sticker-choice" type="button" data-sticker="🤡">🤡</button><button class="chat-sticker-choice" type="button" data-sticker="😭">😭</button><button class="chat-sticker-choice" type="button" data-sticker="🤝">🤝</button><button class="chat-sticker-choice" type="button" data-sticker="👑">👑</button><button class="chat-sticker-choice" type="button" data-sticker="💎">💎</button><button class="chat-sticker-choice" type="button" data-sticker="🚀">🚀</button>
+          </div>
+          <input id="chatFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/webm,.webm" hidden>
+          <div style="font-size:10px;color:#7895b9;margin-top:6px;">Фото, GIF, WEBP и WEBM-стикеры · до 8 МБ. TGS-анимации Telegram напрямую не поддерживаются.</div>
         </div>
       </div>
 
@@ -446,7 +508,16 @@
       { id: "cyborg", emoji: "🤖", name: "Киборг", rarity: "Редкий", price: 350 },
       { id: "ninja", emoji: "🥷", name: "Ниндзя", rarity: "Эпический", price: 450 },
       { id: "phantom", emoji: "👻", name: "Фантом", rarity: "Эпический", price: 650 },
-      { id: "king", emoji: "👑", name: "Король", rarity: "Легендарный", price: 900 }
+      { id: "king", emoji: "👑", name: "Король", rarity: "Легендарный", price: 900 },
+      { id: "fox", emoji: "🦊", name: "Огненная лиса", rarity: "Редкий", price: 300 },
+      { id: "alien", emoji: "👽", name: "Пришелец", rarity: "Редкий", price: 380 },
+      { id: "dragon", emoji: "🐉", name: "Дракон", rarity: "Легендарный", price: 2800 },
+      { id: "skull", emoji: "💀", name: "Череп", rarity: "Эпический", price: 550 },
+      { id: "robot", emoji: "🦾", name: "Титан", rarity: "Эпический", price: 700 },
+      { id: "star", emoji: "🌟", name: "Суперзвезда", rarity: "Редкий", price: 420 },
+      { id: "wolf", emoji: "🐺", name: "Ночной волк", rarity: "Эпический", price: 680 },
+      { id: "crown", emoji: "💎", name: "Алмазный", rarity: "МИФИЧЕСКИЙ • СКИН ЗА 1 ЧАС ИГРЫ", price: 0, unlockMs: 60 * 60 * 1000 },
+      { id: "rocket", emoji: "🚀", name: "Космонавт", rarity: "Редкий", price: 500 }
     ];
 
     const FIELDS = [
@@ -455,7 +526,16 @@
       { id: "carbon", cls: "pattern-carbon", name: "Карбон", rarity: "Редкий", price: 300 },
       { id: "honeycomb", cls: "pattern-honeycomb", name: "Золотые соты", rarity: "Эпический", price: 500 },
       { id: "waves", cls: "pattern-waves", name: "Неон-волны", rarity: "Эпический", price: 700 },
-      { id: "matrix", cls: "pattern-matrix", name: "Матрица", rarity: "Легендарный", price: 1000 }
+      { id: "matrix", cls: "pattern-matrix", name: "Матрица", rarity: "Легендарный", price: 1000 },
+      { id: "sunset", cls: "pattern-sunset", name: "Закат", rarity: "Редкий", price: 350 },
+      { id: "ocean", cls: "pattern-ocean", name: "Океан", rarity: "Редкий", price: 400 },
+      { id: "lava", cls: "pattern-lava", name: "Лава", rarity: "Эпический", price: 650 },
+      { id: "ice", cls: "pattern-ice", name: "Ледяной", rarity: "Эпический", price: 700 },
+      { id: "galaxy", cls: "pattern-galaxy", name: "Галактика", rarity: "Легендарный", price: 1100 },
+      { id: "toxic", cls: "pattern-toxic", name: "Токсик", rarity: "Редкий", price: 450 },
+      { id: "ruby", cls: "pattern-ruby", name: "Рубин", rarity: "Эпический", price: 800 },
+      { id: "emerald", cls: "pattern-emerald", name: "Изумруд", rarity: "Эпический", price: 850 },
+      { id: "aurora", cls: "pattern-aurora", name: "Северное сияние", rarity: "МИФИЧЕСКИЙ • ЭКСКЛЮЗИВ", price: 5000 }
     ];
 
     // СОСТОЯНИЕ ИГРОКА
@@ -475,6 +555,10 @@
       }
     };
 
+    // Общее активное время игры суммируется между всеми режимами.
+    state.totalPlayMs = Number(state.totalPlayMs || 0);
+    state.crownUnlocked = Boolean(state.crownUnlocked || state.totalPlayMs >= 3600000 || (state.ownedAvatars || []).includes("crown"));
+    if (state.crownUnlocked && !state.ownedAvatars.includes("crown")) state.ownedAvatars.push("crown");
     const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
     if (!state.name && tgUser) {
       state.name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ");
@@ -483,6 +567,66 @@
     function saveState() {
       localStorage.setItem("rpro_v3_state", JSON.stringify(state));
     }
+
+
+    // КОЛЕСО ФОРТУНЫ: один бесплатный прокрут каждые 24 часа.
+    const FORTUNE_COOLDOWN = 24 * 60 * 60 * 1000;
+    const fortunePrizes = [
+      { label: "+10 монет", coins: 10, weight: 24 },
+      { label: "+25 монет", coins: 25, weight: 22 },
+      { label: "+50 монет", coins: 50, weight: 18 },
+      { label: "+100 монет", coins: 100, weight: 13 },
+      { label: "+150 монет", coins: 150, weight: 8 },
+      { label: "+200 монет", coins: 200, weight: 4 },
+      { label: "+40 XP", xp: 40, weight: 9 },
+      { label: "Без выигрыша", coins: 0, weight: 2 }
+    ];
+    let fortuneBusy = false;
+    function updateFortuneButton() {
+      const btn = document.getElementById("fortuneSpinBtn");
+      const status = document.getElementById("fortuneStatus");
+      if (!btn || !status) return;
+      const left = FORTUNE_COOLDOWN - (Date.now() - Number(state.fortuneLastSpinAt || 0));
+      if (left <= 0) {
+        btn.disabled = fortuneBusy;
+        btn.textContent = fortuneBusy ? "🎡 КОЛЕСО КРУТИТСЯ..." : "🎲 КРУТИТЬ БЕСПЛАТНО";
+        if (!fortuneBusy) status.textContent = "Бесплатная попытка доступна! Удачи!";
+      } else {
+        btn.disabled = true;
+        const h = Math.floor(left / 3600000), m = Math.floor((left % 3600000) / 60000);
+        btn.textContent = "🔒 СЛЕДУЮЩИЙ ПРОКРУТ ПОЗЖЕ";
+        status.textContent = `Новая попытка через ${h} ч ${m} мин`;
+      }
+    }
+    document.getElementById("fortuneSpinBtn").addEventListener("click", () => {
+      if (fortuneBusy || Date.now() - Number(state.fortuneLastSpinAt || 0) < FORTUNE_COOLDOWN) return;
+      fortuneBusy = true;
+      const btn = document.getElementById("fortuneSpinBtn");
+      const status = document.getElementById("fortuneStatus");
+      const wheel = document.getElementById("fortuneWheel");
+      btn.disabled = true;
+      status.textContent = "Колесо выбирает твою награду...";
+      const total = fortunePrizes.reduce((a, p) => a + p.weight, 0);
+      let roll = Math.random() * total, prizeIndex = 0;
+      for (let i = 0; i < fortunePrizes.length; i++) { roll -= fortunePrizes[i].weight; if (roll < 0) { prizeIndex = i; break; } }
+      const prize = fortunePrizes[prizeIndex];
+      const slice = 360 / fortunePrizes.length;
+      const target = 360 * 6 + (360 - (prizeIndex * slice + slice / 2));
+      wheel.style.transform = `rotate(${target}deg)`;
+      setTimeout(() => {
+        if (prize.coins) state.coins += prize.coins;
+        if (prize.xp) state.xp += prize.xp;
+        state.fortuneLastSpinAt = Date.now();
+        saveState();
+        renderAllUI();
+        status.textContent = prize.coins ? `🎉 Выпало: ${prize.label}!` : prize.xp ? `✨ Выпало: ${prize.label}!` : "Сегодня без выигрыша. Завтра попробуешь снова!";
+        fortuneBusy = false;
+        updateFortuneButton();
+        // Не сбрасываем результат вращения: колесо остаётся на выигравшем секторе.
+      }, 4100);
+    });
+    updateFortuneButton();
+    setInterval(updateFortuneButton, 30000);
 
     // ЭЛЕМЕНТЫ UI
     const arena = document.getElementById("arena");
@@ -540,16 +684,38 @@
 
       renderShop();
       renderLeaderboard();
+      updatePlaytimeUI();
+    }
+
+    const ONE_HOUR_MS = 60 * 60 * 1000;
+    function formatPlaytime(ms) {
+      const sec = Math.floor(ms / 1000);
+      const mins = Math.floor(sec / 60);
+      const hours = Math.floor(mins / 60);
+      return `${hours} ч ${mins % 60} мин`;
+    }
+    function updatePlaytimeUI() {
+      const ms = Math.min(ONE_HOUR_MS, state.totalPlayMs || 0);
+      const pct = Math.floor(ms / ONE_HOUR_MS * 100);
+      const bar = document.getElementById("playtimeProgress");
+      const percent = document.getElementById("playtimePercent");
+      const status = document.getElementById("playtimeStatus");
+      if (!bar || !percent || !status) return;
+      bar.style.width = pct + "%";
+      percent.textContent = state.crownUnlocked ? "ОТКРЫТО" : pct + "%";
+      status.textContent = state.crownUnlocked
+        ? "💎 Мифический скин открыт навсегда! Он добавлен в твои аватары."
+        : `Наработано: ${formatPlaytime(ms)} из 1 ч. Осталось: ${formatPlaytime(ONE_HOUR_MS - ms)}. Засчитывается игра в любом режиме.`;
     }
 
     function renderShop() {
       const fList = document.getElementById("fieldShopList");
-      fList.innerHTML = FIELDS.map(item => {
+      fList.innerHTML = [...FIELDS].sort((a, b) => a.price - b.price).map(item => {
         const owned = state.ownedFields.includes(item.id);
         const eq = state.equippedField === item.id;
         const btnText = eq ? "Выбрано" : owned ? "Выбрать" : `${item.price} 🪙`;
         return `
-          <div class="shop-card ${eq ? "equipped" : ""}">
+          <div class="shop-card ${eq ? "equipped" : ""} ${item.price >= 5000 ? "premium" : ""}">
             <div>
               <div class="pattern-preview ${item.cls}"></div>
               <b>${item.name}</b>
@@ -561,18 +727,19 @@
       }).join("");
 
       const aList = document.getElementById("avatarShopList");
-      aList.innerHTML = AVATARS.map(item => {
+      aList.innerHTML = [...AVATARS].sort((a, b) => (a.unlockMs ? Number.MAX_SAFE_INTEGER : a.price) - (b.unlockMs ? Number.MAX_SAFE_INTEGER : b.price)).map(item => {
         const owned = state.ownedAvatars.includes(item.id);
         const eq = state.equippedAvatar === item.id;
-        const btnText = eq ? "Выбран" : owned ? "Выбрать" : `${item.price} 🪙`;
+        const locked = item.unlockMs && !state.crownUnlocked;
+        const btnText = eq ? "Выбран" : locked ? "🔒 Играй 1 час" : owned ? "Выбрать" : `${item.price} 🪙`;
         return `
-          <div class="shop-card ${eq ? "equipped" : ""}">
+          <div class="shop-card ${eq ? "equipped" : ""} ${item.price >= 5000 || item.unlockMs ? "premium" : ""}">
             <div>
               <span class="emoji">${item.emoji}</span>
               <b>${item.name}</b>
-              <small>${item.rarity}</small>
+              <small>${item.rarity}${item.unlockMs ? (state.crownUnlocked ? " · ДОСТУПЕН" : " · " + Math.floor((state.totalPlayMs || 0) / 60000) + "/60 мин") : ""}</small>
             </div>
-            <button onclick="buyOrEquipAvatar('${item.id}')">${btnText}</button>
+            <button ${locked ? "disabled style=\"opacity:.65;cursor:not-allowed\"" : ""} onclick="buyOrEquipAvatar('${item.id}')">${btnText}</button>
           </div>
         `;
       }).join("");
@@ -598,6 +765,10 @@
     window.buyOrEquipAvatar = function(id) {
       const item = AVATARS.find(a => a.id === id);
       if (!item) return;
+      if (item.unlockMs && !state.crownUnlocked) {
+        alert("Этот мифический скин откроется после 1 часа игры в любом режиме. Сейчас: " + formatPlaytime(state.totalPlayMs || 0));
+        return;
+      }
       if (state.ownedAvatars.includes(id)) {
         state.equippedAvatar = id;
       } else if (state.coins >= item.price) {
@@ -670,6 +841,37 @@
 
     let playing = false, animId = null, score = 0, combo = 1, timeLeft = 30.0, lastFrame = 0, spawnTimer = 0, targets = [];
     let speedAttempt = 0, speedBestMs = null, speedState = "idle", speedTimer = null, speedGreenAt = 0;
+    let playtimeTimer = null, playtimeLastTick = 0;
+    function stopPlaytimeTracking() {
+      if (playtimeTimer) clearInterval(playtimeTimer);
+      playtimeTimer = null;
+      if (playtimeLastTick) {
+        state.totalPlayMs = (state.totalPlayMs || 0) + Math.max(0, Date.now() - playtimeLastTick);
+        playtimeLastTick = 0;
+      }
+      saveState();
+      updatePlaytimeUI();
+    }
+    function startPlaytimeTracking() {
+      stopPlaytimeTracking();
+      playtimeLastTick = Date.now();
+      playtimeTimer = setInterval(() => {
+        const now = Date.now();
+        state.totalPlayMs = (state.totalPlayMs || 0) + Math.max(0, now - playtimeLastTick);
+        playtimeLastTick = now;
+        if (!state.crownUnlocked && state.totalPlayMs >= ONE_HOUR_MS) {
+          state.crownUnlocked = true;
+          if (!state.ownedAvatars.includes("crown")) state.ownedAvatars.push("crown");
+          saveState();
+          renderShop();
+          updatePlaytimeUI();
+          alert("💎 Поздравляем! Ты отыграл час и открыл мифический скин «Алмазный»!");
+        } else {
+          saveState();
+          updatePlaytimeUI();
+        }
+      }, 1000);
+    }
 
     function clearTargets() {
       targets.forEach(t => t.el.remove());
@@ -689,6 +891,7 @@
 
     function startGame() {
       playing = true;
+      startPlaytimeTracking();
       score = 0; combo = 1; timeLeft = 30.0; spawnTimer = 0;
       clearTargets();
       appShell.classList.add("hidden");
@@ -880,21 +1083,24 @@
 
     function finishRound(finalVal) {
       playing = false;
+      stopPlaytimeTracking();
       cancelAnimationFrame(animId);
       clearTimeout(speedTimer);
       clearTargets();
       speedZone.style.display = "none";
       gameHud.classList.remove("active");
 
-      let earnedCoins = 30, earnedXp = 40;
+      // Сбалансированные награды: обычно 20–40 монет за раунд.
+      // Это даёт ощутимый прогресс, но не позволяет быстро скупить весь магазин.
+      let earnedCoins = 25, earnedXp = 40;
       if (selectedMode === "speed") {
         if (state.best.speed === null || finalVal < state.best.speed) state.best.speed = finalVal;
-        earnedCoins = finalVal < 250 ? 60 : 35;
+        earnedCoins = finalVal < 250 ? 40 : 28;
         document.getElementById("endModeLabel").textContent = "Лучшее время реакции";
         document.getElementById("endResultVal").textContent = finalVal + " мс";
       } else {
         if (finalVal > state.best[selectedMode]) state.best[selectedMode] = finalVal;
-        earnedCoins = Math.max(20, Math.floor(finalVal / 60));
+        earnedCoins = Math.min(40, Math.max(20, 20 + Math.floor(finalVal / 150)));
         earnedXp = Math.max(30, Math.floor(finalVal / 40));
         document.getElementById("endModeLabel").textContent = "Набрано очков";
         document.getElementById("endResultVal").textContent = finalVal;
@@ -912,6 +1118,7 @@
 
     function backToMenu() {
       playing = false;
+      stopPlaytimeTracking();
       cancelAnimationFrame(animId);
       clearTimeout(speedTimer);
       clearTargets();
@@ -927,13 +1134,62 @@
     document.getElementById("toMenuBtn").addEventListener("click", backToMenu);
     document.getElementById("exitRoundBtn").addEventListener("click", backToMenu);
 
-    // ОНЛАЙН-ЧАТ (SUPABASE + ЛОКАЛЬНЫЙ БУФЕР)
+    // ОНЛАЙН-ЧАТ: ТЕКСТ + ФОТО + GIF (SUPABASE STORAGE)
     const chatLog = document.getElementById("chatLog");
     const chatStatus = document.getElementById("chatStatus");
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
+    const chatFileInput = document.getElementById("chatFileInput");
+    const chatPreview = document.getElementById("chatPreview");
+    const chatPreviewImg = document.getElementById("chatPreviewImg");
+    const chatPreviewName = document.getElementById("chatPreviewName");
+    let pendingChatFile = null;
+    let pendingChatMediaType = "";
     let localMsgs = JSON.parse(localStorage.getItem("rpro_chat_cache") || "[]");
     let sbClient = null;
+    const CHAT_BUCKET = "chat-media";
+    const CHAT_MAX_FILE = 8 * 1024 * 1024;
+    const CHAT_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "video/webm"];
+    const CHAT_EXT_TYPES = { jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", webp:"image/webp", gif:"image/gif", webm:"video/webm" };
+
+    document.getElementById("chatPickMedia").addEventListener("click", () => chatFileInput.click());
+    document.getElementById("chatRemoveFile").addEventListener("click", clearChatFile);
+    const chatStickerPanel = document.getElementById("chatStickerPanel");
+    document.getElementById("chatStickerToggle").addEventListener("click", () => chatStickerPanel.classList.toggle("open"));
+    chatStickerPanel.addEventListener("click", e => {
+      const button = e.target.closest("[data-sticker]");
+      if (!button) return;
+      chatInput.value = `[[sticker]]${button.dataset.sticker}`;
+      chatStickerPanel.classList.remove("open");
+      chatForm.requestSubmit();
+    });
+    chatFileInput.addEventListener("change", () => {
+      const file = chatFileInput.files && chatFileInput.files[0];
+      if (!file) return;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      const detectedType = file.type || CHAT_EXT_TYPES[ext] || "";
+      if (!CHAT_TYPES.includes(detectedType)) {
+        alert("Выбери JPG, PNG, WEBP, GIF или видео-стикер WEBM.");
+        chatFileInput.value = "";
+        return;
+      }
+      if (file.size > CHAT_MAX_FILE) { alert("Файл слишком большой. Максимум 8 МБ."); chatFileInput.value = ""; return; }
+      pendingChatFile = file;
+      pendingChatMediaType = detectedType;
+      if (detectedType === "video/webm") {
+        chatPreviewImg.style.display = "none";
+        chatPreviewName.textContent = "🎞️ Видео-стикер: " + file.name;
+      } else {
+        chatPreviewImg.style.display = "";
+        chatPreviewImg.src = URL.createObjectURL(file);
+        chatPreviewName.textContent = file.name;
+      }
+      chatPreview.style.display = "flex";
+    });
+    function clearChatFile() {
+      if (chatPreviewImg.src.startsWith("blob:")) URL.revokeObjectURL(chatPreviewImg.src);
+      pendingChatFile = null; pendingChatMediaType = ""; chatFileInput.value = ""; chatPreview.style.display = "none"; chatPreviewImg.removeAttribute("src"); chatPreviewImg.style.display = "";
+    }
 
     function renderMessages(msgs) {
       if (!msgs.length) {
@@ -942,12 +1198,15 @@
       }
       chatLog.innerHTML = msgs.slice(-40).map(m => {
         const time = m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-        return `
-          <div class="chat-msg">
-            <div class="chat-msg-head"><b>${escapeHtml(m.player_name || "Игрок")}</b><span>${time}</span></div>
-            <div>${escapeHtml(m.message || "")}</div>
-          </div>
-        `;
+        const mediaUrl = typeof m.media_url === "string" && /^https:\/\//i.test(m.media_url) ? m.media_url : "";
+        const mediaType = String(m.media_type || "").toLowerCase();
+        const isVideoSticker = mediaType === "video/webm" || /\.webm(?:[?#]|$)/i.test(mediaUrl);
+        const stickerMatch = typeof m.message === "string" && m.message.startsWith("[[sticker]]") ? m.message.slice(10) : "";
+        const messageHtml = stickerMatch ? `<div class="chat-sticker">${escapeHtml(stickerMatch)}</div>` : (m.message ? `<div>${escapeHtml(m.message)}</div>` : "");
+        const media = !mediaUrl ? "" : isVideoSticker
+          ? `<video class="chat-media chat-video-sticker" src="${escapeHtml(mediaUrl)}" autoplay loop muted playsinline controls preload="metadata"></video>`
+          : `<img class="chat-media" src="${escapeHtml(mediaUrl)}" alt="Фото, GIF или стикер" loading="lazy" onclick="window.open(this.src,'_blank','noopener')">`;
+        return `<div class="chat-msg"><div class="chat-msg-head"><b>${escapeHtml(m.player_name || "Игрок")}</b><span>${time}</span></div>${messageHtml}${media}</div>`;
       }).join("");
       chatLog.scrollTop = chatLog.scrollHeight;
     }
@@ -961,58 +1220,60 @@
       if (!window.supabase || !SUPABASE_URL || !SUPABASE_ANON_KEY) return;
       try {
         sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        const { data, error } = await sbClient
-          .from("chat_messages")
-          .select("id, player_name, message, created_at")
-          .order("created_at", { ascending: true })
-          .limit(40);
+        const { data, error } = await sbClient.from("chat_messages")
+          .select("id, player_name, message, media_url, media_type, created_at")
+          .order("created_at", { ascending: true }).limit(40);
         if (error) throw error;
         localMsgs = data || [];
         localStorage.setItem("rpro_chat_cache", JSON.stringify(localMsgs));
         renderMessages(localMsgs);
-        chatStatus.textContent = "● Онлайн";
-        chatStatus.style.color = "#4ade80";
-
+        chatStatus.textContent = "● Онлайн"; chatStatus.style.color = "#4ade80";
         sbClient.channel("public:chat_messages")
           .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_messages" }, payload => {
             if (!localMsgs.some(m => m.id === payload.new.id)) {
-              localMsgs.push(payload.new);
-              localStorage.setItem("rpro_chat_cache", JSON.stringify(localMsgs));
-              renderMessages(localMsgs);
+              localMsgs.push(payload.new); localStorage.setItem("rpro_chat_cache", JSON.stringify(localMsgs)); renderMessages(localMsgs);
             }
-          })
-          .subscribe();
+          }).subscribe();
       } catch (e) {
-        chatStatus.textContent = "● Локально";
-        chatStatus.style.color = "#94a3b8";
+        console.error("Chat init error:", e);
+        chatStatus.textContent = "● Ошибка подключения"; chatStatus.style.color = "#fbbf24";
       }
     }
 
     chatForm.addEventListener("submit", async e => {
       e.preventDefault();
-      const text = chatInput.value.trim();
-      if (!text) return;
-      chatInput.value = "";
-      const av = AVATARS.find(a => a.id === state.equippedAvatar) || AVATARS[0];
-      const playerName = `${av.emoji} ${getPlayerName()}`.slice(0, 24);
-
-      if (sbClient) {
-        const { data, error } = await sbClient
-          .from("chat_messages")
-          .insert([{ player_name: playerName, message: text }])
-          .select();
-        if (!error && data && data[0]) {
-          if (!localMsgs.some(m => m.id === data[0].id)) {
-            localMsgs.push(data[0]);
-            localStorage.setItem("rpro_chat_cache", JSON.stringify(localMsgs));
-            renderMessages(localMsgs);
-          }
-          return;
+      const message = chatInput.value.trim();
+      if (!message && !pendingChatFile) return;
+      if (!sbClient) { alert("Онлайн-чат не подключён. Вложения можно отправлять только после подключения к Supabase."); return; }
+      const sendButton = chatForm.querySelector(".chat-send");
+      sendButton.disabled = true; sendButton.textContent = "…";
+      try {
+        let mediaUrl = null, mediaType = null;
+        if (pendingChatFile) {
+          const file = pendingChatFile;
+          const ext = (file.name.split(".").pop() || (file.type === "image/gif" ? "gif" : "img")).toLowerCase().replace(/[^a-z0-9]/g, "");
+          const path = `${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+          const { error: uploadError } = await sbClient.storage.from(CHAT_BUCKET).upload(path, file, { contentType: pendingChatMediaType || file.type || "application/octet-stream", upsert: false });
+          if (uploadError) throw uploadError;
+          const { data: urlData } = sbClient.storage.from(CHAT_BUCKET).getPublicUrl(path);
+          mediaUrl = urlData.publicUrl; mediaType = pendingChatMediaType || file.type;
         }
+        const av = AVATARS.find(a => a.id === state.equippedAvatar) || AVATARS[0];
+        const playerName = `${av.emoji} ${getPlayerName()}`.slice(0, 24);
+        const { data, error } = await sbClient.from("chat_messages")
+          .insert([{ player_name: playerName, message, media_url: mediaUrl, media_type: mediaType }])
+          .select("id, player_name, message, media_url, media_type, created_at");
+        if (error) throw error;
+        if (data && data[0] && !localMsgs.some(m => m.id === data[0].id)) {
+          localMsgs.push(data[0]); localStorage.setItem("rpro_chat_cache", JSON.stringify(localMsgs)); renderMessages(localMsgs);
+        }
+        chatInput.value = ""; clearChatFile();
+      } catch (err) {
+        console.error("Chat send error:", err);
+        alert("Не удалось отправить. Проверь SQL-настройку чата и хранилище chat-media в Supabase.");
+      } finally {
+        sendButton.disabled = false; sendButton.textContent = "➤";
       }
-      localMsgs.push({ id: Date.now(), player_name: playerName, message: text, created_at: new Date().toISOString() });
-      localStorage.setItem("rpro_chat_cache", JSON.stringify(localMsgs));
-      renderMessages(localMsgs);
     });
 
     renderAllUI();
