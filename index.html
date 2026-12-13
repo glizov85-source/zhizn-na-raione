@@ -498,8 +498,20 @@
     const SUPABASE_URL = "https://exxizenndnlfblofpdmi.supabase.co";
     const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV4eGl6ZW5uZG5sZmJsb2ZwZG1pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNjA2MzMsImV4cCI6MjExMjczNjYzM30.uMC5ijvW_C5FRVnusKqLiEhHhHweCFE3TSzLSApkdbY";
 
+    // Telegram Mini App: сообщаем о готовности, раскрываем окно и отключаем
+    // вертикальные жесты, которые могут случайно закрыть/свернуть игру.
     const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+        if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes();
+        // Полноэкранный режим доступен не во всех версиях Telegram.
+        if (typeof tg.requestFullscreen === "function") tg.requestFullscreen();
+      } catch (telegramInitError) {
+        console.warn("Telegram WebApp initialization warning:", telegramInitError);
+      }
+    }
 
     // КАТАЛОГ МАГАЗИНА
     const AVATARS = [
@@ -1145,7 +1157,14 @@
     const chatPreviewName = document.getElementById("chatPreviewName");
     let pendingChatFile = null;
     let pendingChatMediaType = "";
-    let localMsgs = JSON.parse(localStorage.getItem("rpro_chat_cache") || "[]");
+    let localMsgs = [];
+    try {
+      const savedChat = JSON.parse(localStorage.getItem("rpro_chat_cache") || "[]");
+      localMsgs = Array.isArray(savedChat) ? savedChat : [];
+    } catch (storageError) {
+      console.warn("Chat cache is damaged; starting with an empty chat cache.", storageError);
+      localStorage.removeItem("rpro_chat_cache");
+    }
     let sbClient = null;
     const CHAT_BUCKET = "chat-media";
     const CHAT_MAX_FILE = 8 * 1024 * 1024;
@@ -1201,7 +1220,7 @@
         const mediaUrl = typeof m.media_url === "string" && /^https:\/\//i.test(m.media_url) ? m.media_url : "";
         const mediaType = String(m.media_type || "").toLowerCase();
         const isVideoSticker = mediaType === "video/webm" || /\.webm(?:[?#]|$)/i.test(mediaUrl);
-        const stickerMatch = typeof m.message === "string" && m.message.startsWith("[[sticker]]") ? m.message.slice(10) : "";
+        const stickerMatch = typeof m.message === "string" && m.message.startsWith("[[sticker]]") ? m.message.slice(11) : "";
         const messageHtml = stickerMatch ? `<div class="chat-sticker">${escapeHtml(stickerMatch)}</div>` : (m.message ? `<div>${escapeHtml(m.message)}</div>` : "");
         const media = !mediaUrl ? "" : isVideoSticker
           ? `<video class="chat-media chat-video-sticker" src="${escapeHtml(mediaUrl)}" autoplay loop muted playsinline controls preload="metadata"></video>`
@@ -1212,7 +1231,10 @@
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+      // Экранируем также одинарную кавычку, чтобы безопасно выводить текст игроков.
+      return String(str).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[ch]);
     }
 
     async function initChat() {
@@ -1242,7 +1264,10 @@
 
     chatForm.addEventListener("submit", async e => {
       e.preventDefault();
-      const message = chatInput.value.trim();
+      const typedMessage = chatInput.value.trim();
+      // chat_messages.message is NOT NULL and the existing SQL schema requires 1-180 chars.
+      // Use a short caption when the player sends an attachment without typing text.
+      const message = typedMessage || (pendingChatFile ? "📎 Вложение" : "");
       if (!message && !pendingChatFile) return;
       if (!sbClient) { alert("Онлайн-чат не подключён. Вложения можно отправлять только после подключения к Supabase."); return; }
       const sendButton = chatForm.querySelector(".chat-send");
@@ -1252,7 +1277,10 @@
         if (pendingChatFile) {
           const file = pendingChatFile;
           const ext = (file.name.split(".").pop() || (file.type === "image/gif" ? "gif" : "img")).toLowerCase().replace(/[^a-z0-9]/g, "");
-          const path = `${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+          const uniqueId = (window.crypto && typeof window.crypto.randomUUID === "function")
+            ? window.crypto.randomUUID()
+            : `${Date.now()}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
+          const path = `${uniqueId}.${ext}`;
           const { error: uploadError } = await sbClient.storage.from(CHAT_BUCKET).upload(path, file, { contentType: pendingChatMediaType || file.type || "application/octet-stream", upsert: false });
           if (uploadError) throw uploadError;
           const { data: urlData } = sbClient.storage.from(CHAT_BUCKET).getPublicUrl(path);
